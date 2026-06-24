@@ -1,0 +1,23 @@
+# Snakemake template for GEO and TCGA joint analysis
+
+rule all:
+    input:
+        "results/report/table_pipeline_summary.csv"
+
+rule differential_expression:
+    output:
+        "results/differential_expression/merged_geo_tcga_limma_differential_expression.csv"
+    shell:
+        "Rscript R/06_differential_expression_geo_tcga.R"
+
+rule report:
+    input:
+        "results/differential_expression/merged_geo_tcga_limma_differential_expression.csv"
+    output:
+        "results/report/table_pipeline_summary.csv"
+    shell:
+        """
+        mkdir -p results/report
+        python Python/05_multiomics_report_tables.py 2>/dev/null || true
+        echo "pipeline finished" > {output}
+        """

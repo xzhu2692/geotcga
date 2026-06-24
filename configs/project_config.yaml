@@ -1,0 +1,31 @@
+# GEO and TCGA joint analysis project configuration.
+
+project_name: geo_tcga_joint_project
+results_dir: results
+
+geo:
+  gse_ids:
+    - GSEXXXXX
+  download_dir: data/GEO
+  platform_annotation: true
+  collapse_probe_method: max_mean
+
+tcga:
+  project: TCGA-BRCA
+  download_dir: data/TCGA
+  expression_workflow_type: STAR - Counts
+  clinical_type: clinical
+  mutation_workflow_type: MuTect2 Variant Aggregation and Masking
+  methylation_platform: Illumina Human Methylation 450
+  cnv_data_type: Gene Level Copy Number Scores
+
+reference:
+  gene_annotation: data/reference/gene_annotation.csv
+  gene_sets_gmt: data/reference/gene_sets.gmt
+
+analysis:
+  case_group: Tumor
+  control_group: Normal
+  group_col: group
+  batch_col: cohort
+  sample_id_col: sample_id

@@ -1,0 +1,3 @@
+dataset_id,source,assay,platform,group_definition
+GSEXXXXX,GEO,microarray,Affymetrix,Tumor vs Normal
+TCGA-BRCA,TCGA,RNA-seq,STAR Counts,Tumor vs Normal

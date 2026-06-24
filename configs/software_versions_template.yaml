@@ -1,0 +1,16 @@
+# Record software versions for reproducibility.
+
+R: "fill_version"
+Bioconductor: "fill_version"
+GEOquery: "fill_version"
+TCGAbiolinks: "fill_version"
+limma: "fill_version"
+DESeq2: "fill_version"
+sva: "fill_version"
+survival: "fill_version"
+survminer: "fill_version"
+clusterProfiler: "fill_version"
+maftools: "fill_version"
+Python: "fill_version"
+pandas: "fill_version"
+scikit-learn: "fill_version"

@@ -1,0 +1,30 @@
+# Statistical analysis configuration.
+
+preprocessing:
+  min_expression: 1
+  min_fraction_samples: 0.2
+  log2_transform: true
+  batch_correction: ComBat
+
+differential_expression:
+  method_geo_microarray: limma
+  method_rnaseq: DESeq2
+  fdr_threshold: 0.05
+  log2fc_threshold: 1.0
+
+survival:
+  time_col: OS_time
+  event_col: OS_event
+  cutoff_method: median
+  cox_covariates:
+    - age
+    - stage
+
+machine_learning:
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+  top_gene_number: 50
+
+immune:
+  ssGSEA_gene_sets: data/reference/immune_cell_markers.gmt
